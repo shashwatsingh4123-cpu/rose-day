@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tulsi 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Segoe UI', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f7 50%, #ffe8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeSlideIn 0.6s ease;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 192, 203, 0.3);
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+            line-height: 1.4;
+        }
+
+        .question-text {
+            color: #d946a6;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border: 2px solid #ffb6c1;
+            border-radius: 20px;
+            font-size: 16px;
+            background: #fff;
+            color: #d946a6;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+            transform: scale(1.02);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px 30px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #ffe4e1;
+            color: #d946a6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+            border: 2px solid #ffb6c1;
+            animation: shake 0.5s ease;
+            font-size: 16px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .rose {
+            position: fixed;
+            font-size: 40px;
+            animation: fall linear;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .big-heading {
+            font-size: 32px;
+            color: #ff1493;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.4);
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e8);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            line-height: 1.8;
+            color: #c71585;
+            border: 2px solid #ffb6c1;
+            white-space: pre-line;
+            font-size: 17px;
+        }
+
+        .sorry-text {
+            position: fixed;
+            color: #ff69b4;
+            font-size: 24px;
+            font-weight: bold;
+            pointer-events: none;
+            animation: fadeOut 3s forwards;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .heart-icon {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .secondary-button {
+            background: linear-gradient(135deg, #ffc0cb, #ffb6c1);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .big-heading {
+                font-size: 26px;
+            }
+            .question-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: Verification -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <h1>Ye website hm khud se bnaye h orr isko open krne k liye tumko pehle kuch kuch question ka answer Dena hoga</h1>
+            
+            <div class="question-text">Tumhara favourite colour</div>
+            <input type="text" id="q1" placeholder="Type karo..." autocomplete="off">
+            
+            <div class="question-text">Mera favourite colour</div>
+            <input type="text" id="q2" placeholder="Type karo..." autocomplete="off">
+            
+            <div id="error1"></div>
+            
+            <button onclick="checkPage1()">Submit</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Couple Question -->
+    <div class="page" id="page2">
+        <div class="container">
+            <h1>itna to koi bhi bta de, tum ye batao</h1>
+            
+            <div class="question-text">which couple is the best couple in the world<br>(jyada words use mt Krna jaise and or this that falana dhemkana, sidhe 2 logon ka naam likho jo best couple h)</div>
+            <input type="text" id="q3" placeholder="Type karo..." autocomplete="off">
+            
+            <div id="error2"></div>
+            
+            <button onclick="checkPage2()">Submit</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Rose Day -->
+    <div class="page" id="page3">
+        <div class="container">
+            <div class="big-heading">Happy Rose Day 😘 tulsiiiiiiiiiiiiiiiii</div>
+            
+            <div class="message-box">
+                Tum hi to meri rose ho, rose ko hi rose de rhe h😁
+Loo dher sara rose
+            </div>
+            
+            <button onclick="showRoses()">kaha h rose</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Secret Message Gate -->
+    <div class="page" id="page4">
+        <div class="container">
+            <h1>💕</h1>
+            <button onclick="nextPage(4)">secret message</button>
+        </div>
+    </div>
+
+    <!-- PAGE 5: Apology Message -->
+    <div class="page" id="page5">
+        <div class="container">
+            <div class="message-box">Hm jaante h bahut hurt kiye h tumko just because hm immature the
+or thoda gussa bhi....
+Prr ab smjh aa rha h kii waise nhi Krna tha
+tumko bura lga hoga aakhir ho to tum babu🎀 hi.
+
+Hm past m jaake wo sb thik nhi kr skte 😔
+pr future sahi kr skte h.
+
+Glti se hi dikhta h n insaan
+ab Sikh rhe h smjh aa rha h kii
+kya Krna chahiye kya nhi
+kis baat ka bura lgega kiska nhi.
+
+Again is sorry se wo sb wapas nhi hoga
+pr sorry tulsi tumko itna hurt krne k liye
+ab hmko tumhara perspective smjh aa rha h.
+
+Umeed h tum smjhogi.
+
+Tum mera gulami mt Krna
+hm krenge tumhare
+tum tention mt lo.</div>
+            
+            <div class="button-group">
+                <button onclick="checkApology(true)">achha koi baat nhi</button>
+                <button class="secondary-button" onclick="checkApology(false)">ek number k kamine ho tum</button>
+            </div>
+            
+            <div id="error5"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: Forgiveness Question -->
+    <div class="page" id="page6">
+        <div class="container">
+            <div class="question-text">maaf kr di hmko?<br>Pakka aage se nhi hoga yaar<br>special website bnaye usme bhi maafi maang rhe h😭😭</div>
+            
+            <div class="button-group">
+                <button onclick="forgive(true)">kr diye maaf</button>
+                <button class="secondary-button" onclick="forgive(false)">nhi krenge maaf</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 7: Final Page -->
+    <div class="page" id="page7">
+        <div class="container">
+            <div class="question-text">thank you🥹 tumhara ye ahsaan kabhi nhi bhulenge</div>
+            
+            <div class="big-heading">HAPPY ROSE DAY MY LOVE <span class="heart-icon">😘</span></div>
+            
+            <div class="message-box">chat p jaake ignore mt Kr dena kuch likh dena🙂</div>
+        </div>
+    </div>
+
+    <script>
+        let sorryInterval;
+
+        function nextPage(currentPage) {
+            const current = document.getElementById('page' + currentPage);
+            const next = document.getElementById('page' + (currentPage + 1));
+            
+            current.classList.remove('active');
+            setTimeout(() => {
+                next.classList.add('active');
+            }, 300);
+        }
+
+        function showError(elementId, message) {
+            const errorDiv = document.getElementById(elementId);
+            errorDiv.innerHTML = '<div class="error-message">' + message + '</div>';
+            setTimeout(() => {
+                errorDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        function checkPage1() {
+            const q1 = document.getElementById('q1').value.trim().toLowerCase();
+            const q2 = document.getElementById('q2').value.trim().toLowerCase();
+            
+            if (q1 === 'white' && q2 === 'black') {
+                nextPage(1);
+            } else {
+                showError('error1', 'itna bhi nhi pta h, check kr rhi ho kii glt type krenge to kya hoga🧐');
+            }
+        }
+
+        function checkPage2() {
+            const q3 = document.getElementById('q3').value.trim().toLowerCase();
+            
+            if (q3 === 'shashwat tulsi') {
+                showError('error2', 'answer sahi to h prr tumhara naam pehle aayega😁 priorities🤭');
+            } else if (q3 === 'tulsi shashwat') {
+                nextPage(2);
+            } else {
+                showError('error2', 'yrrr🙂💔, itna to pta hona chaiye');
+            }
+        }
+
+        function showRoses() {
+            const roseEmojis = ['🌹', '🌺', '🌸', '💐', '🥀'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createRose(roseEmojis[Math.floor(Math.random() * roseEmojis.length)]);
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                const container = document.querySelector('#page3 .container');
+                const msg = document.createElement('div');
+                msg.className = 'error-message';
+                msg.textContent = 'aa rha tha late hogya thoda sa';
+                container.appendChild(msg);
+                
+                setTimeout(() => {
+                    nextPage(3);
+                }, 2000);
+            }, 2000);
+        }
+
+        function createRose(emoji) {
+            const rose = document.createElement('div');
+            rose.className = 'rose';
+            rose.textContent = emoji;
+            rose.style.left = Math.random() * 100 + 'vw';
+            rose.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(rose);
+            
+            setTimeout(() => {
+                rose.remove();
+            }, 5000);
+        }
+
+        function checkApology(accepted) {
+            if (accepted) {
+                nextPage(5);
+            } else {
+                showError('error5', 'nhi ee koi option nhi h😭 phir se chuno');
+            }
+        }
+
+        function forgive(accepted) {
+            if (accepted) {
+                if (sorryInterval) {
+                    clearInterval(sorryInterval);
+                    // Remove all sorry texts
+                    document.querySelectorAll('.sorry-text').forEach(el => el.remove());
+                }
+                nextPage(6);
+            } else {
+                startSorrySpam();
+            }
+        }
+
+        function startSorrySpam() {
+            if (sorryInterval) return; // Already running
+            
+            sorryInterval = setInterval(() => {
+                createSorryText();
+            }, 200);
+        }
+
+        function createSorryText() {
+            const sorry = document.createElement('div');
+            sorry.className = 'sorry-text';
+            sorry.textContent = 'sorry';
+            sorry.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            sorry.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            document.body.appendChild(sorry);
+            
+            setTimeout(() => {
+                sorry.remove();
+            }, 3000);
+        }
+
+        // Allow Enter key for inputs
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('q1').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkPage1();
+            });
+            document.getElementById('q2').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkPage1();
+            });
+            document.getElementById('q3').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkPage2();
+            });
+        });
+    </script>
+</body>
+</html>
